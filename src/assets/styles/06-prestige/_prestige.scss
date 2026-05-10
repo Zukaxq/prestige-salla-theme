@@ -1,0 +1,256 @@
+/* ============================================================
+   PRESTIGE OVERLAY — Premium design tokens & component refinements
+   that transform the default Raed look into a Prestige-grade theme.
+   ============================================================ */
+
+/* ─── Design tokens ─────────────────────────────────────── */
+:root {
+  --prestige-letter-spacing-heading: 0.01em;
+  --prestige-letter-spacing-button: 0.06em;
+  --prestige-radius-button: 2px;
+  --prestige-radius-card: 4px;
+  --prestige-radius-input: 2px;
+  --prestige-section-spacing: clamp(2.5rem, 4vw, 5rem);
+  --prestige-stack-spacing: clamp(1.5rem, 2.5vw, 2.5rem);
+  --prestige-transition: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ─── Typography refinements ────────────────────────────── */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: var(--prestige-letter-spacing-heading);
+  font-weight: 600;
+}
+
+h1 { line-height: 1.15; }
+h2 { line-height: 1.2;  }
+h3 { line-height: 1.25; }
+
+/* ─── Buttons: Prestige-style sharp & refined ───────────── */
+.btn,
+button[class*="btn-"],
+.salla-button,
+.s-button-btn {
+  border-radius: var(--prestige-radius-button) !important;
+  letter-spacing: var(--prestige-letter-spacing-button);
+  font-weight: 500 !important;
+  text-transform: uppercase;
+  transition: transform 0.4s var(--prestige-transition),
+              background-color 0.3s var(--prestige-transition),
+              color 0.3s var(--prestige-transition) !important;
+}
+
+.btn-primary:hover,
+.salla-button[shape="primary"]:hover {
+  transform: translateY(-1px);
+}
+
+/* ─── Cards & containers: sharper corners ──────────────── */
+.product-card,
+salla-product-card,
+.s-product-card-wrapper,
+.cart-item,
+.bg-white.rounded-md {
+  border-radius: var(--prestige-radius-card) !important;
+}
+
+/* ─── Inputs ────────────────────────────────────────────── */
+input:not([type="radio"]):not([type="checkbox"]),
+textarea,
+select,
+.form-input {
+  border-radius: var(--prestige-radius-input) !important;
+}
+
+/* ─── Header: thinner, more refined ─────────────────────── */
+.store-header {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.top-navbar {
+  padding-block: 0.85rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+
+.store-header .header-search input {
+  font-size: 0.875rem;
+}
+
+/* ─── Product card refinements ──────────────────────────── */
+salla-product-card {
+  --s-product-card-padding: 0;
+  --s-product-card-image-radius: var(--prestige-radius-card);
+}
+
+.s-product-card-content {
+  padding-top: 0.875rem;
+}
+
+.s-product-card-title {
+  font-weight: 500 !important;
+  letter-spacing: 0.005em;
+}
+
+/* Secondary image swap on hover */
+.s-product-card-image-wrapper {
+  overflow: hidden;
+  position: relative;
+  background: rgba(0,0,0,0.02);
+}
+
+.s-product-card-image,
+.s-product-card-image img {
+  transition: transform 1.2s var(--prestige-transition),
+              opacity 0.5s ease !important;
+}
+
+salla-product-card:hover .s-product-card-image,
+salla-product-card:hover .s-product-card-image img {
+  transform: scale(1.05);
+}
+
+/* ─── Section spacing: more generous ────────────────────── */
+section[class*="section"],
+.salla-section,
+.home-block {
+  padding-block: var(--prestige-section-spacing);
+}
+
+/* ─── Slider refinements ────────────────────────────────── */
+salla-slider .swiper-pagination-bullet {
+  background: rgba(255, 255, 255, 0.5);
+  width: 24px;
+  height: 2px;
+  border-radius: 0;
+}
+
+salla-slider .swiper-pagination-bullet-active {
+  background: white;
+  width: 40px;
+}
+
+/* Slider arrows: minimalist circle buttons */
+salla-slider .swiper-button-next,
+salla-slider .swiper-button-prev {
+  background: rgba(255,255,255,0.95) !important;
+  width: 44px !important;
+  height: 44px !important;
+  border-radius: 50%;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  transition: transform 0.3s var(--prestige-transition);
+}
+
+salla-slider .swiper-button-next:hover,
+salla-slider .swiper-button-prev:hover {
+  transform: scale(1.08);
+}
+
+/* ─── Footer: more whitespace, refined dividers ─────────── */
+.store-footer {
+  padding-top: 5rem;
+  padding-bottom: 2rem;
+  letter-spacing: 0.01em;
+}
+
+.store-footer h4,
+.store-footer h5 {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: 500;
+  margin-bottom: 1.25rem;
+}
+
+/* ─── Badges (sale, new, sold out) ──────────────────────── */
+.s-product-card-sale-price-text,
+.salla-product-badge {
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+  text-transform: uppercase;
+  border-radius: 1px;
+  padding: 0.25rem 0.6rem;
+}
+
+/* ─── Smooth scroll reveal ──────────────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s var(--prestige-transition),
+                transform 0.8s var(--prestige-transition);
+  }
+  .reveal-on-scroll.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ─── Loading bar at top ────────────────────────────────── */
+.prestige-loading-bar {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 2px;
+  background: var(--color-primary, #1c1c1c);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+  z-index: 9999;
+  pointer-events: none;
+}
+.prestige-loading-bar.is-loading { transform: scaleX(0.7); }
+.prestige-loading-bar.is-complete {
+  transform: scaleX(1);
+  opacity: 0;
+  transition: transform 0.2s ease, opacity 0.3s ease 0.1s;
+}
+
+/* ─── Quick view modal refinement ───────────────────────── */
+.swal2-popup {
+  border-radius: var(--prestige-radius-card) !important;
+}
+
+/* ─── Container max-width tuning ────────────────────────── */
+.container {
+  max-width: 1360px;
+  padding-inline: clamp(1rem, 3vw, 2rem);
+}
+
+/* ─── Mega menu polish ──────────────────────────────────── */
+.main-menu-mega .menu-link,
+salla-menu .menu-link {
+  letter-spacing: 0.02em;
+  font-weight: 500;
+  transition: color 0.2s var(--prestige-transition);
+}
+
+/* ─── Cart drawer transitions ───────────────────────────── */
+salla-cart-summary {
+  --s-cart-summary-bg: white;
+  --s-cart-summary-border-radius: var(--prestige-radius-card);
+}
+
+/* ─── Image zoom polish ─────────────────────────────────── */
+.product-img--zoomed {
+  cursor: zoom-in;
+}
+
+/* ─── Better focus states (accessibility) ───────────────── */
+*:focus-visible {
+  outline: 2px solid var(--color-primary, #1c1c1c);
+  outline-offset: 2px;
+  border-radius: 1px;
+}
+
+/* ─── RTL: ensure logical flips work everywhere ─────────── */
+html[dir="rtl"] {
+  .swiper-button-next svg { transform: scaleX(-1); }
+  .swiper-button-prev svg { transform: scaleX(-1); }
+}
